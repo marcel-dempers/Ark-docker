@@ -111,7 +111,7 @@ data:
   aberration.cfg: |+
     SESSION_NAME=ThatDevOpsAberration
     MAP_NAME=Aberration_WP
-    DISABLED=true
+    DISABLED=false
     SERVER_PORT=30781
     RCON_PORT=27023
     arkoption_AltSaveDirectoryName=Aberration_WP
@@ -127,7 +127,7 @@ data:
   extinction.cfg: |+
     SESSION_NAME=ThatDevOpsExtinction
     MAP_NAME=Extinction_WP
-    DISABLED=false
+    DISABLED=true
     SERVER_PORT=30782
     RCON_PORT=27024
     arkoption_AltSaveDirectoryName=Extinction_WP
