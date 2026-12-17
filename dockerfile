@@ -57,4 +57,4 @@ RUN mkdir /ark && chown -R steam:steam /ark /home/steam
 VOLUME  /ark
 WORKDIR /ark
 
-ENTRYPOINT ["${STEAM_HOME}/entrypoint-root.sh"]
+ENTRYPOINT ["/home/steam/entrypoint-root.sh"]

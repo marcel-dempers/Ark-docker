@@ -5,7 +5,7 @@ services:
     build:
       dockerfile: dockerfile
     container_name: ark-asa
-    image: aimvector/ark-asa-server:0.0.43
+    image: docker.io/aimvector/ark-asa-server:0.0.45
     environment:
     - SERVERPASSWORD=test
     - ADMINPASSWORD=testadmin

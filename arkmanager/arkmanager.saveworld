@@ -2,5 +2,26 @@
 
 instance=$1
 
+SAVE_FILE="${ARK_DIR}/ShooterGame/Saved/${MAP_NAME}/${MAP_NAME}/${MAP_NAME}.ark"
+echo "SAVE_FILE = ${SAVE_FILE}"
+
+SAVE_TIMEOUT=${SAVE_TIMEOUT:-180}
+
+before=$(stat -c %Y "${SAVE_FILE}" 2>/dev/null || echo 0)
+
 echo "saving world on instance ${instance} ..."
 arkmanager rcon "@${instance}" saveworld
+
+# RCON saveworld returns immediately; wait until the .ark file is actually rewritten
+waited=0
+while [ $waited -lt $SAVE_TIMEOUT ]; do
+  sleep 2
+  waited=$((waited + 2))
+  now=$(stat -c %Y "${SAVE_FILE}" 2>/dev/null || echo 0)
+  if [ "$now" != "$before" ]; then
+    sleep 5 # let the write finish
+    echo "world saved on ${instance} (after ~${waited}s)"
+    exit 0
+  fi
+done
+echo "WARNING: save file ${SAVE_FILE} did not change within ${SAVE_TIMEOUT}s"
