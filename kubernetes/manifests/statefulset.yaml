@@ -33,7 +33,7 @@ spec:
       - name: docker-registry
       containers:
       - name: ark
-        image: docker.io/aimvector/ark-asa-server:0.0.45
+        image: docker.io/aimvector/ark-asa-server:0.0.46
         imagePullPolicy: Always
         resources:
           requests:
